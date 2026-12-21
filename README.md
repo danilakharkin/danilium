@@ -17,7 +17,7 @@ language design decisions explicit and testable.
 ## Quick Start
 
 ```bash
-git clone https://github.com/mozaika228/danilium.git
+git clone https://github.com/danilakharkin/danilium.git
 cd danilium
 python danilium.py hello.dnl
 ```
