@@ -1,0 +1,4 @@
+numbers = [10, 20, 30]
+numbers[1] = 99
+run(numbers[1])
+run(len(numbers))

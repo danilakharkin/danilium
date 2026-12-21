@@ -10,9 +10,11 @@
 
 </div>
 
-Danilium is a small general-purpose programming language with its own lexer,
-parser, AST, type checker, and tree-walk interpreter. The project makes
-language design decisions explicit and testable.
+Danilium is an actively developed general-purpose programming language with
+its own lexer, parser, AST, type checker, and tree-walk interpreter. Its
+semantics are documented and tested, making the language useful both to write
+small programs in and to study how a language works from source code to
+runtime behavior.
 
 ## Quick Start
 
@@ -39,7 +41,12 @@ The REPL supports multi-line `do ... end` blocks.
 
 ## Why Danilium?
 
-Danilium is an experiment in building a language from first principles:
+Danilium is being built as a real programming language, with a transparent
+design process that also makes its implementation approachable to learners.
+The educational value is a way into the project, not a ceiling on its
+technical ambitions.
+
+The project makes language implementation decisions visible:
 
 - its lexer, parser, AST, type checker, and interpreter are part of the project;
 - variable types are inferred on first assignment and then checked;
@@ -49,12 +56,15 @@ Danilium is an experiment in building a language from first principles:
 - programs are parsed and interpreted directly, without Python `eval()` or a
   parser generator.
 
-The goal is a low floor and a high ceiling: Danilium should be easy to start
-with without being limited to simple programs.
+This makes Danilium useful to students learning about interpreters and type
+systems, developers curious about language implementation, and language
+authors looking for a readable example of design choices backed by tests.
 
 The language is being developed from semantics outward: rules are specified,
 tested, and implemented before new layers are added. This gives the project a
-clear path from the current interpreter toward a richer type system, IR, and VM.
+long-term technical path from the current interpreter toward a richer type
+system, an intermediate representation (IR), and a virtual machine (VM).
+Those are future directions, not capabilities of the current release.
 
 ## Language
 
@@ -200,15 +210,23 @@ The core implementation is split across [`lexer.py`](lexer.py),
 | Release | Focus |
 | --- | --- |
 | 0.3 | language foundations, lists, diagnostics, and semantic tests |
-| 0.4 | structs, enums, and a standard collection foundation |
-| 0.5 | modules, imports, and library organization |
-| 0.6+ | IR, bytecode VM, generics, and further runtime work |
+| 0.4 | consolidate language semantics and design the IR boundary |
+| 0.5 | introduce a Danilium intermediate representation |
+| 0.6 | build bytecode and a VM on top of the IR |
+| 0.7+ | continue type-system work, modules, and other runtime improvements |
 
-The roadmap is subject to the language specification and test suite. Features
-are added after their semantics are defined.
+These are tentative milestones, subject to the language specification and test
+suite. Each layer follows from defined semantics; features are added after
+their behavior and dependencies are understood.
 
 ## Language Design
 
+- [`docs/ARCHITECTURE_WALKTHROUGH.md`](docs/ARCHITECTURE_WALKTHROUGH.md) — a
+  program traced through the lexer, parser, type checker, and interpreter;
+- [`docs/DANILIUM_IR_V0_1.md`](docs/DANILIUM_IR_V0_1.md) — a draft design for
+  the future intermediate representation, including open semantic questions;
+- [`docs/SPEC_V0_4.md`](docs/SPEC_V0_4.md) — proposed v0.4 scope and the
+  decisions required before freezing the IR boundary;
 - [`docs/SPEC_V0_3.md`](docs/SPEC_V0_3.md) — v0.3 release scope;
 - [`docs/SEMANTIC_AUDIT_V0_2.md`](docs/SEMANTIC_AUDIT_V0_2.md) — observed v0.2
   behavior and regression baseline.

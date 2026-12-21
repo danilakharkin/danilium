@@ -69,6 +69,18 @@ def test_functions():
     assert result.stdout == "25\n50\n"
 
 
+def test_lists_example():
+    result = run(EXAMPLES / "lists.dnl")
+    assert result.returncode == 0
+    assert result.stdout == "99\n4\n99\n"
+
+
+def test_architecture_walkthrough_example():
+    result = run(EXAMPLES / "docs" / "architecture_walkthrough.dnl")
+    assert result.returncode == 0
+    assert result.stdout == "99\n3\n"
+
+
 def test_block_scoping_error():
     """A variable introduced inside `if` must not be visible after `end`."""
     result = run(EXAMPLES / "scoping.dnl")
